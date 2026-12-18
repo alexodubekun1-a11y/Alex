@@ -2,7 +2,7 @@ import express from 'express';
 import { get, run, all, tx, nowISO } from '../db.js';
 import { requireAuth } from '../lib/auth.js';
 import { fail, asStr, asInt, limits } from '../lib/validate.js';
-import { getTrackById, listTracks, mapArtist, mapAlbum, decorateTracksWithUser, ensureAudiusArtist } from '../lib/repo.js';
+import { getTrackById, listTracks, tracksByIds, mapArtist, mapAlbum, upsertAudiusArtist, decorateTracksWithUser } from '../lib/repo.js';
 
 const router = express.Router();
 
@@ -58,14 +58,11 @@ function followedList(uid) {
 }
 
 function recentTracks(uid, limit) {
-  const rows = all(
-    `SELECT track_id, MAX(played_at) AS at FROM play_history WHERE user_id = ? GROUP BY track_id ORDER BY at DESC LIMIT ?`, [uid, limit],
-  );
-  const tracks = decorateTracksWithUser(uid, all(
-    `SELECT t.*, ar.name AS artist_name, ar.slug AS artist_slug, ar.image_url AS artist_image, ar.audius_id AS artist_audius_id, ar.verified AS artist_verified, al.title AS album_title, al.artwork_url AS album_artwork, (SELECT COUNT(*) FROM user_follows f WHERE f.user_id = ? AND f.artist_id = t.artist_id) AS is_following_artist FROM tracks t LEFT JOIN artists ar ON ar.id = t.artist_id LEFT JOIN albums al ON al.id = t.album_id WHERE t.id IN (${rows.map(() => '?').join(',') || 'NULL'})`, [uid, ...rows.map((r) => r.track_id)]),
-  );
+  const rows = all('SELECT track_id, MAX(played_at) AS at FROM play_history WHERE user_id = ? GROUP BY track_id ORDER BY at DESC LIMIT ?', [uid, limit]);
   const at = new Map(rows.map((r) => [r.track_id, r.at]));
-  return tracks.filter((t) => t.published || t.owned).map((t) => ({ ...t, lastPlayedAt: at.get(t.id) })).sort((a, b) => String(b.lastPlayedAt).localeCompare(String(a.lastPlayedAt)));
+  return decorateTracksWithUser(uid, tracksByIds(rows.map((r) => r.track_id)))
+    .filter((t) => t.published)
+    .map((t) => ({ ...t, lastPlayedAt: at.get(t.id) }));
 }
 
 // ---------------------------------------------------------------- likes / saves / albums
@@ -137,23 +134,14 @@ router.get('/library/history', requireAuth, (req, res) => {
 // ---------------------------------------------------------------- playlists
 router.get('/playlists/:id', requireAuth, (req, res) => {
   const row = ownPlaylist(req.params.id, req.user.id);
-  const tracks = decorateTracksWithUser(req.user.id, all(
-    `SELECT t.*, ar.name AS artist_name, ar.slug AS artist_slug, ar.image_url AS artist_image, ar.audius_id AS artist_audius_id, ar.verified AS artist_verified, al.title AS album_title, al.artwork_url AS album_artwork, (SELECT COUNT(*) FROM user_follows f WHERE f.user_id = ? AND f.artist_id = t.artist_id) AS is_following_artist
-     FROM playlist_tracks pt JOIN tracks t ON t.id = pt.track_id LEFT JOIN artists ar ON ar.id = t.artist_id LEFT JOIN albums al ON al.id = t.album_id
-     WHERE pt.playlist_id = ? AND t.published = 1 ORDER BY pt.position ASC, pt.id ASC`, [req.user.id, row.id],
-  ).map(trackRowToDto));
+  const tracks = decorateTracksWithUser(req.user.id, listTracks({
+    where: 't.published = 1 AND t.id IN (SELECT track_id FROM playlist_tracks WHERE playlist_id = ?)',
+    params: [row.id],
+    order: `(SELECT pt.position FROM playlist_tracks pt WHERE pt.playlist_id = ${Number(row.id)} AND pt.track_id = t.id) ASC`,
+    limit: 1000,
+  }));
   res.json({ playlist: { id: row.id, title: row.title, description: row.description || '', createdAt: row.created_at, updatedAt: row.updated_at }, tracks });
 });
-
-function trackRowToDto(r) {
-  return {
-    id: r.id, title: r.title, genre: r.genre, mood: r.mood, duration: r.duration_seconds ?? r.duration, source: r.source,
-    audioUrl: r.audio_url, artworkUrl: r.artwork_url, plays: r.plays ?? 0, likesCount: r.likes_count ?? 0, published: !!r.published, featured: !!r.featured,
-    releaseDate: r.release_date ?? r.releaseDate, audiusId: r.audius_id ?? r.audiusId ?? null, albumId: r.album_id ?? r.albumId ?? null, albumTitle: r.album_title ?? r.albumTitle ?? null,
-    artist: { id: r.artist_id ?? r.artistId ?? null, name: r.artist_name ?? r.artistName ?? 'Unknown artist', slug: r.artist_slug ?? r.artistSlug ?? null, imageUrl: r.artist_image ?? r.artistImage ?? null, audiusId: r.artist_audius_id ?? r.artistAudiusId ?? null, verified: !!(r.artist_verified ?? r.artistVerified) },
-    liked: !!r.liked, saved: !!r.saved, isFollowingArtist: !!(r.is_following_artist ?? r.isFollowingArtist),
-  };
-}
 
 router.post('/playlists', requireAuth, (req, res) => {
   const title = asStr(req.body?.title, { min: 1, max: limits.playlistTitle[1], name: 'playlist title', required: true });
@@ -227,7 +215,7 @@ router.put('/follows/:key', requireAuth, async (req, res) => {
     const aid = key.slice(7);
     const row = get('SELECT * FROM artists WHERE audius_id = ?', [aid]);
     if (row) artist = mapArtist(row);
-    else if (req.body?.artist) artist = ensureAudiusArtist(req.body.artist);
+    else if (req.body?.artist) artist = mapArtist(upsertAudiusArtist({ audiusId: aid, name: req.body.artist.name || 'Unknown Artist', imageUrl: req.body.artist.imageUrl || null, genre: req.body.artist.genre || '', bio: req.body.artist.bio || '' }));
     else fail(404, 'not_found', 'Artist not found. Follow from the artist profile instead.');
   } else {
     const row = get('SELECT * FROM artists WHERE id = ?', [asInt(key, { min: 1, name: 'artist id', required: true })]);

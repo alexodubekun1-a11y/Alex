@@ -48,6 +48,16 @@ export function listTracks({ where = '1=1', params = [], order = 't.featured DES
   return all(`${TRACK_SELECT} WHERE ${where} ORDER BY ${order} LIMIT ? OFFSET ?`, [...params, limit, offset]).map(mapTrack);
 }
 
+// Artist/album creator used by the Admin Studio (owner-only routes).
+export function createArtistRow({ name, bio = '', imageUrl = null, genre = '' }) {
+  const ts = nowISO();
+  const { lastId } = run(
+    "INSERT INTO artists (slug, name, bio, image_url, genre, source, created_at, updated_at) VALUES (?,?,?,?,?, 'local', ?, ?)",
+    [uniqueSlug('artists', name), String(name).slice(0, 100), String(bio || '').slice(0, 600), imageUrl, String(genre || '').slice(0, 60), ts, ts],
+  );
+  return get('SELECT * FROM artists WHERE id = ?', [lastId]);
+}
+
 export function tracksByIds(ids) {
   if (!ids.length) return [];
   const marks = ids.map(() => '?').join(',');
@@ -205,5 +215,9 @@ export function decorateTracksWithUser(userId, tracks) {
   const saved = userId && tracks.length
     ? new Set(all(`SELECT track_id FROM user_saved_tracks WHERE user_id = ? AND track_id IN (${tracks.map(() => '?').join(',')})`, [userId, ...tracks.map((t) => t.id)]).map((r) => r.track_id))
     : new Set();
-  return tracks.map((t) => ({ ...t, liked: liked.has(t.id), saved: saved.has(t.id) }));
+  const followedArtists = userId ? new Set(all('SELECT artist_id FROM user_follows WHERE user_id = ?', [userId]).map((r) => r.artist_id)) : new Set();
+  return tracks.map((t) => ({
+    ...t, liked: liked.has(t.id), saved: saved.has(t.id),
+    isFollowingArtist: !!(t.artist && followedArtists.has(t.artist.id)),
+  }));
 }
