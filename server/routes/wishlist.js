@@ -1,7 +1,8 @@
 import express from 'express';
 import { get, run, all } from '../db.js';
 import { requireAuth, rateLimit } from '../lib/auth.js';
-import { fail, asStr, asInt, limits } from '../lib/validate.js';
+import { fail, asStr, asInt } from '../lib/validate.js';
+import { limits } from '../config.js';
 import { notify, audit } from '../lib/repo.js';
 import { getSetting } from '../lib/repo.js';
 

@@ -1,7 +1,8 @@
 import express from 'express';
 import { get, run, all, tx, nowISO } from '../db.js';
 import { requireAuth } from '../lib/auth.js';
-import { fail, asStr, asInt, limits } from '../lib/validate.js';
+import { fail, asStr, asInt } from '../lib/validate.js';
+import { limits } from '../config.js';
 import { getTrackById, listTracks, tracksByIds, mapArtist, mapAlbum, upsertAudiusArtist, decorateTracksWithUser } from '../lib/repo.js';
 
 const router = express.Router();
