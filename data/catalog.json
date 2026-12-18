@@ -1,0 +1,367 @@
+{
+  "generatedAt": "2026-12-18T00:38:48.913Z",
+  "artists": [
+    {
+      "slug": "luna-vale",
+      "name": "Luna Vale",
+      "genre": "Dream Pop",
+      "bio": "Warm sunlit dream-pop from the coast — hazy guitars, soft-focus synths and songs built for the last hour of daylight.",
+      "imageUrl": "/media/artists/luna-vale.png",
+      "palette": [
+        "#ffb0a3",
+        "#d3587a",
+        "#2f1740"
+      ]
+    },
+    {
+      "slug": "kairo-moss",
+      "name": "Kairo Moss",
+      "genre": "Lo-fi House",
+      "bio": "Producer crafting dusty house grooves, tape-soaked keys and late-night windows-down rhythms.",
+      "imageUrl": "/media/artists/kairo-moss.png",
+      "palette": [
+        "#ffd56b",
+        "#e0812f",
+        "#3d1c0c"
+      ]
+    },
+    {
+      "slug": "sofia-mira",
+      "name": "Sofia Mira",
+      "genre": "Neo Soul",
+      "bio": "Neo-soul songwriter with velvet vocals, honest lyrics and a band that grooves like sunset traffic.",
+      "imageUrl": "/media/artists/sofia-mira.png",
+      "palette": [
+        "#ff9d5c",
+        "#b3392e",
+        "#2a100e"
+      ]
+    },
+    {
+      "slug": "north-tides",
+      "name": "North Tides",
+      "genre": "Electronic",
+      "bio": "Cinematic electronic duo blending analog arps with big-room warmth and slow-burning crescendos.",
+      "imageUrl": "/media/artists/north-tides.png",
+      "palette": [
+        "#7fd1c8",
+        "#2a7d8c",
+        "#12223a"
+      ]
+    },
+    {
+      "slug": "the-slow-hours",
+      "name": "The Slow Hours",
+      "genre": "Indie Chill",
+      "bio": "Indie quartet making unhurried, golden-hour records about long drives and quiet towns.",
+      "imageUrl": "/media/artists/the-slow-hours.png",
+      "palette": [
+        "#ffe08a",
+        "#d98b3a",
+        "#59320f"
+      ]
+    }
+  ],
+  "albums": [
+    {
+      "slug": "golden-static",
+      "title": "Golden Static",
+      "artistSlug": "luna-vale",
+      "releaseDate": "2026-05-20",
+      "genre": "Dream Pop",
+      "description": "A sun-drenched EP about letting the evening take over.",
+      "artworkUrl": "/media/covers/golden-static.png",
+      "palette": [
+        "#ffb0a3",
+        "#d3587a",
+        "#2f1740"
+      ]
+    },
+    {
+      "slug": "tape-sunrise",
+      "title": "Tape Sunrise",
+      "artistSlug": "kairo-moss",
+      "releaseDate": "2026-05-20",
+      "genre": "Lo-fi House",
+      "description": "Dusty drum machines and warm tape loops recorded at dawn.",
+      "artworkUrl": "/media/covers/tape-sunrise.png",
+      "palette": [
+        "#ffd56b",
+        "#e0812f",
+        "#3d1c0c"
+      ]
+    },
+    {
+      "slug": "velvet-morning",
+      "title": "Velvet Morning",
+      "artistSlug": "sofia-mira",
+      "releaseDate": "2025-05-20",
+      "genre": "Neo Soul",
+      "description": "Soulful grooves for slow mornings and second coffees.",
+      "artworkUrl": "/media/covers/velvet-morning.png",
+      "palette": [
+        "#ff9d5c",
+        "#b3392e",
+        "#2a100e"
+      ]
+    },
+    {
+      "slug": "tidal-lights",
+      "title": "Tidal Lights",
+      "artistSlug": "north-tides",
+      "releaseDate": "2026-05-20",
+      "genre": "Electronic",
+      "description": "Shimmering electronics that move like the tide.",
+      "artworkUrl": "/media/covers/tidal-lights.png",
+      "palette": [
+        "#7fd1c8",
+        "#2a7d8c",
+        "#12223a"
+      ]
+    },
+    {
+      "slug": "slow-gold",
+      "title": "Slow Gold",
+      "artistSlug": "the-slow-hours",
+      "releaseDate": "2025-05-20",
+      "genre": "Indie Chill",
+      "description": "Six songs recorded in a cabin during the longest evening of the year.",
+      "artworkUrl": "/media/covers/slow-gold.png",
+      "palette": [
+        "#ffe08a",
+        "#d98b3a",
+        "#59320f"
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "slug": "sunset-saturation",
+      "title": "Sunset Saturation",
+      "artistSlug": "luna-vale",
+      "albumSlug": "golden-static",
+      "genre": "Dream Pop",
+      "mood": "Warm",
+      "duration": 46.2,
+      "audioUrl": "/media/audio/sunset-saturation.mp3",
+      "artworkUrl": "/media/covers/golden-static.png",
+      "plays": 12000,
+      "isFeatured": 1,
+      "releaseDate": "2026-01-12",
+      "palette": [
+        "#ffb0a3",
+        "#d3587a",
+        "#2f1740"
+      ]
+    },
+    {
+      "slug": "honey-haze",
+      "title": "Honey Haze",
+      "artistSlug": "luna-vale",
+      "albumSlug": "golden-static",
+      "genre": "Dream Pop",
+      "mood": "Romantic",
+      "duration": 43.9,
+      "audioUrl": "/media/audio/honey-haze.mp3",
+      "artworkUrl": "/media/covers/golden-static.png",
+      "plays": 19919,
+      "isFeatured": 1,
+      "releaseDate": "2026-02-12",
+      "palette": [
+        "#ffb0a3",
+        "#d3587a",
+        "#2f1740"
+      ]
+    },
+    {
+      "slug": "daylight-drift",
+      "title": "Daylight Drift",
+      "artistSlug": "luna-vale",
+      "albumSlug": "golden-static",
+      "genre": "Dream Pop",
+      "mood": "Sunny",
+      "duration": 36.8,
+      "audioUrl": "/media/audio/daylight-drift.mp3",
+      "artworkUrl": "/media/covers/golden-static.png",
+      "plays": 27838,
+      "isFeatured": 1,
+      "releaseDate": "2026-03-12",
+      "palette": [
+        "#ffb0a3",
+        "#d3587a",
+        "#2f1740"
+      ]
+    },
+    {
+      "slug": "tape-sunrise",
+      "title": "Tape Sunrise",
+      "artistSlug": "kairo-moss",
+      "albumSlug": "tape-sunrise",
+      "genre": "Lo-fi House",
+      "mood": "Dance",
+      "duration": 43.3,
+      "audioUrl": "/media/audio/tape-sunrise.mp3",
+      "artworkUrl": "/media/covers/tape-sunrise.png",
+      "plays": 35757,
+      "isFeatured": 1,
+      "releaseDate": "2026-04-12",
+      "palette": [
+        "#ffd56b",
+        "#e0812f",
+        "#3d1c0c"
+      ]
+    },
+    {
+      "slug": "dusty-keys",
+      "title": "Dusty Keys",
+      "artistSlug": "kairo-moss",
+      "albumSlug": "tape-sunrise",
+      "genre": "Lo-fi House",
+      "mood": "Chill",
+      "duration": 40.5,
+      "audioUrl": "/media/audio/dusty-keys.mp3",
+      "artworkUrl": "/media/covers/tape-sunrise.png",
+      "plays": 43676,
+      "isFeatured": 1,
+      "releaseDate": "2026-05-12",
+      "palette": [
+        "#ffd56b",
+        "#e0812f",
+        "#3d1c0c"
+      ]
+    },
+    {
+      "slug": "velvet-morning",
+      "title": "Velvet Morning",
+      "artistSlug": "sofia-mira",
+      "albumSlug": "velvet-morning",
+      "genre": "Neo Soul",
+      "mood": "Smooth",
+      "duration": 46.9,
+      "audioUrl": "/media/audio/velvet-morning.mp3",
+      "artworkUrl": "/media/covers/velvet-morning.png",
+      "plays": 51595,
+      "isFeatured": 0,
+      "releaseDate": "2025-06-12",
+      "palette": [
+        "#ff9d5c",
+        "#b3392e",
+        "#2a100e"
+      ]
+    },
+    {
+      "slug": "sunday-soul",
+      "title": "Sunday Soul",
+      "artistSlug": "sofia-mira",
+      "albumSlug": "velvet-morning",
+      "genre": "Neo Soul",
+      "mood": "Smooth",
+      "duration": 44.8,
+      "audioUrl": "/media/audio/sunday-soul.mp3",
+      "artworkUrl": "/media/covers/velvet-morning.png",
+      "plays": 59514,
+      "isFeatured": 0,
+      "releaseDate": "2025-07-12",
+      "palette": [
+        "#ff9d5c",
+        "#b3392e",
+        "#2a100e"
+      ]
+    },
+    {
+      "slug": "tidal-lights",
+      "title": "Tidal Lights",
+      "artistSlug": "north-tides",
+      "albumSlug": "tidal-lights",
+      "genre": "Electronic",
+      "mood": "Energetic",
+      "duration": 41.9,
+      "audioUrl": "/media/audio/tidal-lights.mp3",
+      "artworkUrl": "/media/covers/tidal-lights.png",
+      "plays": 67433,
+      "isFeatured": 0,
+      "releaseDate": "2026-08-12",
+      "palette": [
+        "#7fd1c8",
+        "#2a7d8c",
+        "#12223a"
+      ]
+    },
+    {
+      "slug": "afterglow",
+      "title": "Afterglow",
+      "artistSlug": "north-tides",
+      "albumSlug": "tidal-lights",
+      "genre": "Electronic",
+      "mood": "Dreamy",
+      "duration": 44.4,
+      "audioUrl": "/media/audio/afterglow.mp3",
+      "artworkUrl": "/media/covers/tidal-lights.png",
+      "plays": 75352,
+      "isFeatured": 0,
+      "releaseDate": "2026-09-12",
+      "palette": [
+        "#7fd1c8",
+        "#2a7d8c",
+        "#12223a"
+      ]
+    },
+    {
+      "slug": "slow-gold",
+      "title": "Slow Gold",
+      "artistSlug": "the-slow-hours",
+      "albumSlug": "slow-gold",
+      "genre": "Indie Chill",
+      "mood": "Warm",
+      "duration": 42.9,
+      "audioUrl": "/media/audio/slow-gold.mp3",
+      "artworkUrl": "/media/covers/slow-gold.png",
+      "plays": 83271,
+      "isFeatured": 0,
+      "releaseDate": "2025-01-12",
+      "palette": [
+        "#ffe08a",
+        "#d98b3a",
+        "#59320f"
+      ]
+    },
+    {
+      "slug": "porch-light",
+      "title": "Porch Light",
+      "artistSlug": "the-slow-hours",
+      "albumSlug": "slow-gold",
+      "genre": "Indie Chill",
+      "mood": "Chill",
+      "duration": 45.9,
+      "audioUrl": "/media/audio/porch-light.mp3",
+      "artworkUrl": "/media/covers/slow-gold.png",
+      "plays": 91190,
+      "isFeatured": 0,
+      "releaseDate": "2025-02-12",
+      "palette": [
+        "#ffe08a",
+        "#d98b3a",
+        "#59320f"
+      ]
+    },
+    {
+      "slug": "last-rerun",
+      "title": "Last Rerun",
+      "artistSlug": "the-slow-hours",
+      "albumSlug": "slow-gold",
+      "genre": "Indie Chill",
+      "mood": "Nostalgic",
+      "duration": 40.4,
+      "audioUrl": "/media/audio/last-rerun.mp3",
+      "artworkUrl": "/media/covers/slow-gold.png",
+      "plays": 99109,
+      "isFeatured": 0,
+      "releaseDate": "2025-03-12",
+      "palette": [
+        "#ffe08a",
+        "#d98b3a",
+        "#59320f"
+      ]
+    }
+  ]
+}
