@@ -21,7 +21,7 @@ router.get('/notifications/unread-count', requireAuth, (req, res) => {
 });
 
 router.post('/notifications/:id/read', requireAuth, (req, res) => {
-  run('UPDATE notifications SET read_at = COALESCE(read_at, datetime(''now'')) WHERE id = ? AND user_id = ?', [asInt(req.params.id, { min: 1 }), req.user.id]);
+  run("UPDATE notifications SET read_at = COALESCE(read_at, datetime('now')) WHERE id = ? AND user_id = ?", [asInt(req.params.id, { min: 1 }), req.user.id]);
   res.json({ ok: true });
 });
 
